@@ -1,0 +1,84 @@
+---
+# ============================================================
+# Oh My Pi custom agent definition: полный шаблон frontmatter
+# Файл: ~/.omp/agent/agents/<name>.md (пользователь) или .omp/agents/<name>.md (проект)
+# Источник: docs/task-agent-discovery.md, docs/tools/task.md, docs/prewalk.md
+# ============================================================
+
+# --- Обязательные поля ---
+# Уникальное имя; регистр важен; "main" и "sub" зарезервированы.
+name: my-agent
+# Краткое описание роли. Без него определение невалидно.
+description: <краткое описание роли агента>
+# systemPrompt не пишется в frontmatter: он берётся из тела файла ниже.
+
+# --- Инструменты и делегирование ---
+# Список или CSV. Если поле опущено или null, используется набор по умолчанию.
+# Пустой список ([] или пустая строка) означает отсутствие встроенных инструментов.
+# MCP, extension и custom инструменты при этом остаются доступны.
+tools: [read, grep, glob]
+# tools: read, grep, glob
+
+# Кого агент может запускать через task: "*", CSV или список.
+# Если поле опущено, а в tools есть task, то spawns = "*".
+spawns: [scout]
+# spawns: "*"
+# spawns: scout, reviewer
+
+# --- Модель ---
+# Один селектор, CSV или список. Пробуются по порядку.
+# Допустимы алиасы ролей (@default, @smol, @slow и т.п.) и явные provider/model-id[:level].
+model:
+  - "@default"
+  - <provider/model-id>
+# model: "@smol"
+
+# Уровень мышления, который поддерживает модель: low, medium, high и т.п.
+# Официальное имя ключа: thinking-level. Алиас: thinking.
+thinking-level: medium
+
+# --- Структурированный вывод ---
+# Произвольная JSON-схема. Передаётся как есть.
+# Приоритет: outputSchema вызова > output агента > схема родительской сессии.
+# Схема действует только в структурированных запусках (см. structured ниже).
+output:
+  type: object
+  properties:
+    result:
+      type: string
+
+# --- Режим выполнения ---
+# true: агент выполняется блокирующе, даже если async включён.
+blocking: false
+
+# true: сохранять структурированный результат (yield), даже если task.structured выключен.
+structured: false
+
+# --- Скиллы ---
+# Скиллы родительской сессии, которые внедряются до первого промпта субагента.
+# Неизвестные имена игнорируются.
+autoloadSkills:
+  - <skill-name>
+# autoloadSkills: skill-a, skill-b
+
+# --- Инструмент read у субагента ---
+# false отключает структурные сводки. Если поле не задано, наследуется настройка родителя.
+read-summarize: true
+
+# --- Prewalk: переход на более дешёвую модель при первом edit/write ---
+# false: выключено.
+# true: переход на роль @smol.
+# "@role" или "provider/model-id": явная цель перехода.
+prewalk: false
+# prewalk: true
+# prewalk: "@smol"
+
+# --- Advisor: парная модель-советник ---
+# false: выключено (по умолчанию для субагентов).
+# true: советник из роли advisor.
+# "model-pattern[:level]": явная модель советника.
+advisor: false
+# advisor: "@smol:high"
+---
+
+<системный промпт агента: роль, ограничения, формат ответа>

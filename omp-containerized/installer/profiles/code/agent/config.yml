@@ -3,8 +3,8 @@ composer:
   shape: band
   tokenRate: false
 theme:
-  dark: dark-one
-  light: dark-one
+  dark: titanium
+  light: titanium
 update:
   auto: false
 setupVersion: 3
