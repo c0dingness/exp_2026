@@ -1,0 +1,6 @@
+{
+  "defaultProvider": "plusvibe",
+  "defaultModel": "",
+  "defaultThinkingLevel": "low",
+  "httpIdleTimeoutMs": 600000
+}

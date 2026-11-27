@@ -1,0 +1,12 @@
+OMP_UID=$(id -u)
+OMP_GID=$(id -g)
+
+USER_SCRIPTS_DIR="${HOME}/bin"
+
+OMP_DIR="${HOME}/omp-${PROFILE}"
+OMP_COMPOSE_DIR="${OMP_DIR}/compose"
+OMP_RO_DIR="${OMP_DIR}/ro"
+OMP_CONFIG_DIR="${OMP_DIR}/config"
+OMP_SHARE_DIR="${OMP_DIR}/share"
+
+PROXY_PORT=3128

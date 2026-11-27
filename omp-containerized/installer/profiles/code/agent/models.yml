@@ -1,0 +1,7 @@
+providers:
+  plusvibe:
+    baseUrl: https://plusvibeapi.ru/v1
+    apiKey: PLUSVIBE_API_KEY
+    api: openai-completions
+    discovery:
+      type: openai-models-list

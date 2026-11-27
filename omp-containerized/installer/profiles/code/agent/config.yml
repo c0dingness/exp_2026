@@ -1,0 +1,96 @@
+symbolPreset: ascii
+composer:
+  shape: band
+  tokenRate: false
+theme:
+  dark: dark-one
+  light: dark-one
+update:
+  auto: false
+setupVersion: 3
+modelRoles:
+  default: plusvibe/claude-haiku-5.5:low
+  smol: plusvibe/claude-haiku-5.5:medium
+  slow: plusvibe/gpt-6.1-terra:high
+  plan: plusvibe/gpt-6.1-terra:high
+colorBlindMode: false
+statusLine:
+  preset: ascii
+  separator: ascii
+  contextLine: annotated
+  sessionAccent: true
+  transparent: true
+  compactThinkingLevel: true
+  showHookStatus: true
+defaultThinkingLevel: low
+live:
+  voice: sol
+tui:
+  textSizing: false
+  colorfulMarkdown: true
+disabledProviders:
+  - claude
+  - cursor
+  - codex
+  - gemini
+  - github
+  - opencode
+  - agents-md
+memory:
+  backend: "off"
+
+read:
+  enabled: true
+write:
+  enabled: true
+edit:
+  enabled: true
+glob:
+  enabled: true
+grep:
+  enabled: true
+bash:
+  gitGuard: true
+  enabled: true
+github:
+  enabled: false
+generate_image:
+  enabled: false
+speechgen:
+  enabled: false
+imagegen:
+  enabled: false
+browser:
+  enabled: false
+computer:
+  enabled: false
+fetch:
+  enabled: false
+web_search:
+  enabled: false
+eval:
+  py: false
+  js: false
+  jl: false
+  rb: false
+lsp:
+  enabled: false
+debug:
+  enabled: false
+astEdit:
+  enabled: false
+astGrep:
+  enabled: false
+security_scan:
+  enabled: false
+tts:
+  enabled: false
+todo:
+  enabled: false
+tools:
+  approvalMode: write
+  approval:
+    bash: prompt
+    eval: prompt
+    computer: deny
+    browser: deny

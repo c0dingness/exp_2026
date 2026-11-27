@@ -1,0 +1,68 @@
+x-podman:
+  in_pod: false
+
+name: omp-${PROFILE}
+services:
+  egress-proxy:
+    image: docker.io/ubuntu/squid:latest
+    userns_mode: "keep-id:uid=${OMP_UID},gid=${OMP_GID}"
+    user: "${OMP_UID}:${OMP_GID}"
+    mem_reservation: "512MB"
+    mem_limit: "512MB"
+    cpus: '1'
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+    networks:
+      agent-internal:
+        aliases:
+          - egress-proxy
+      outside: {}
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    stop_signal: SIGTERM
+    stop_grace_period: 20s
+    init: true
+    restart: unless-stopped
+  omp:
+    build:
+      context: .
+    image: localhost/omp-${PROFILE}
+    depends_on: [egress-proxy]
+    userns_mode: "keep-id:uid=${OMP_UID},gid=${OMP_GID}"
+    user: "${OMP_UID}:${OMP_GID}"
+    mem_reservation: "4G"
+    mem_limit: "4G"
+    cpus: '2'
+    env_file: ./omp.env
+    environment:
+      HTTPS_PROXY: http://egress-proxy:${PROXY_PORT}
+      HTTP_PROXY: http://egress-proxy:${PROXY_PORT}
+      PI_PROXY: http://egress-proxy:${PROXY_PORT}
+      NO_PROXY: localhost,127.0.0.1
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m
+      - /home/agent/.cache:rw,noexec,nosuid,nodev,size=1024m
+    volumes:
+      - ${OMP_SHARE_DIR}:/home/agent/share
+      - ${OMP_CONFIG_DIR}:/home/agent/.omp
+      - ${OMP_RO_DIR}/skills:/home/agent/.omp/agent/skills:ro
+    networks:
+      agent-internal:
+        aliases:
+          - omp
+    working_dir: /home/agent/share
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stdin_open: true
+    tty: true
+    stop_signal: SIGTERM
+    stop_grace_period: 20s
+    init: true
+    restart: unless-stopped
+
+networks:
+  agent-internal:
+    internal: true
+  outside:

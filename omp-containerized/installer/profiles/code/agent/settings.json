@@ -1,6 +1,6 @@
 {
   "defaultProvider": "plusvibe",
-  "defaultModel": "deepseek/deepseek-v4-flash-0731",
+  "defaultModel": "",
   "defaultThinkingLevel": "low",
   "httpIdleTimeoutMs": 600000
 }
