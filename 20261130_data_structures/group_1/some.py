@@ -55,7 +55,6 @@ print(unique_numbers)
 example = [x for x in set(numbers) if x > 5]
 print(example)
 
-
 example = [x for x in set(numbers) if x == 5]
 
 
@@ -64,6 +63,7 @@ class User:
     id: int
     name: str
     home_dir: str
+
 
 user_biba = User(id=555, name='Biba', home_dir='/home/biba')
 
@@ -74,25 +74,3 @@ users = {
 
 u = users.get(555)
 print(u)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
